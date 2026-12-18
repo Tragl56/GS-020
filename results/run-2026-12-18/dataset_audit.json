@@ -1,0 +1,344 @@
+{
+  "invalid": [],
+  "conflicting_hashes": [
+    {
+      "sha256": "006b99a0813e9c513e3162b0b18f1c1725745309c4b8bcaa5cf54ed425e7e214",
+      "labels": [
+        "Dolphin",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "03b983a872a1eaaf8b8a5b8330c22c8545d0cf0617397a1e1b9771c44d53cbfa",
+      "labels": [
+        "Dolphin",
+        "Turtle_Tortoise"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "0651f8fd0a8ddb53bada2e7de5c7fd5b71dde5504ee23fa7ef843fe9ec0519d1",
+      "labels": [
+        "Sharks",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "0d569b061a08d13174c57c8a5b6741a9a0ff002d4094e8209c47788cdf90b5a3",
+      "labels": [
+        "Puffers",
+        "Starfish"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "1230b9e911dc6d9265c75434598787a34829baf3522297ba927044e0a08ea74b",
+      "labels": [
+        "Sharks",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "166fac1cc70e266437957ebc99f4705e4524607082c1fd8f0f8276af261b9668",
+      "labels": [
+        "Eel",
+        "Puffers"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "1a2335d0ac858e199f671a15af2c9c2d2a5f822b7e251147f0cd40eef13c6a71",
+      "labels": [
+        "Sharks",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "1b79a88e91afa8e0e03f69d9fb1d359d04de98b9867a3feff2dd22970754ac58",
+      "labels": [
+        "Sharks",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "204a6c0d73ef67d9a00076b8b3d4d2feb1f8f62af08375dc0a782783d512cb42",
+      "labels": [
+        "Sharks",
+        "Whale"
+      ],
+      "count": 3
+    },
+    {
+      "sha256": "20554648ad76ade2e5cda4834a78bf39d40f2abb797f476571ce85ef797f3f0b",
+      "labels": [
+        "Dolphin",
+        "Sharks"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "211a7c058709ae303c9bd57ebabb01e7c62e4ab42b2de522e540e61b10e2b688",
+      "labels": [
+        "Dolphin",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "2668c1ae5ef4dcceed976b37a0b9f11a4858ffd918ff526838a41cb7b9a50988",
+      "labels": [
+        "Dolphin",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "34c370a5d14f0dfc194d19a438854cc01cd714b870c6643c250561907c1f5cbc",
+      "labels": [
+        "Dolphin",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "42bfc07f474bc30fe8fc731fa855fae86f2cb8c149dba45f449b9c17b2d60346",
+      "labels": [
+        "Clams",
+        "Sea Rays"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "42fbade2ae47f47b3ddd317005071fcdb0968d77b985e22e269c80c553027265",
+      "labels": [
+        "Sharks",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "43c3a5bb6b991e59d3547a928d94c62f4ab516427c9009eb3f937067dc57b70d",
+      "labels": [
+        "Sea Rays",
+        "Sharks"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "4827899f5852699643ee044699576f487ae1b5ba572cd522221b897402abd9ec",
+      "labels": [
+        "Sharks",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "57e1973995264e9300dcfcde3bea2bc0eddefb6e03a46e5128a38a58e9dc0c6c",
+      "labels": [
+        "Dolphin",
+        "Sharks"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "6087f84bf3ae78b3fa101008c8a3a974e17f13aecd3ae2b6b6ecfd1010a7c1b0",
+      "labels": [
+        "Sharks",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "60f46628f0d523d010768662e971c5e99d90a8973c090ca81a447fe063d99d57",
+      "labels": [
+        "Octopus",
+        "Squid"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "65ea90d10eea2e349da7964f4f74530f262e089f0067f5325a0e84d84fb2427a",
+      "labels": [
+        "Sharks",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "756cfa96ec33411b9aaa5c8341b2c780858fa7eb0d018111cc455f98a200ed09",
+      "labels": [
+        "Sharks",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "841ed89bbb00281f5fa67b044c21e01c80881bf2c82139b16bc1700013c55552",
+      "labels": [
+        "Squid",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "8a517ef2b496ed66e4162c93c7eda1590d922d4d50c1bebc136378299a433dcf",
+      "labels": [
+        "Dolphin",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "8ab154c0376057d440705c8d78e7338145cc3645cf41106a280dcaab63e460c0",
+      "labels": [
+        "Sharks",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "8b1e885d82c260fa0795623c257221d74ddc0f18b61a04107361df64c5cc2ead",
+      "labels": [
+        "Dolphin",
+        "Sharks"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "9ec61328fabb4d327bc8d6cd1f620286cdc7e031697146d80da083c9c0fc6a23",
+      "labels": [
+        "Sharks",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "a11be7b96df538d886e852a1dee251dc71d4e4975aa29b8aae03d2e46c67a135",
+      "labels": [
+        "Puffers",
+        "Sea Rays"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "a16486fa8fc1fe0e98092d13d507d26fb6a5cc3bac016d9dc46effdb4ea655f1",
+      "labels": [
+        "Puffers",
+        "Shrimp"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "a2b84a21b327ffc41c1cd36c6947d63bf970d8a39919b3eece62082d72cd1c1c",
+      "labels": [
+        "Clams",
+        "Octopus"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "a7cf15e5af0ae8b4afe99df49b04d1882f6931e355f1d66672a8f3e2e7c85e55",
+      "labels": [
+        "Eel",
+        "Shrimp"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "c146efecf5aef18ab1266c69194f96572c6e07f226cbc212203c8962380af339",
+      "labels": [
+        "Dolphin",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "c2dc5c51ce6a169bc49aa371451e203ffb352796a119acbd723bb8fe135b580f",
+      "labels": [
+        "Clams",
+        "Octopus",
+        "Puffers"
+      ],
+      "count": 3
+    },
+    {
+      "sha256": "c5ca61423f586c2d3bf361140e4704cae95effb4bac1756ac77d17410007010a",
+      "labels": [
+        "Octopus",
+        "Squid"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "c6f304977f6eb61acf6d23167de141afe433e90f1d9b33368ce9aa246d249220",
+      "labels": [
+        "Clams",
+        "Eel",
+        "Puffers"
+      ],
+      "count": 3
+    },
+    {
+      "sha256": "c819aba05844a00a228dfe93cada40e797869ec92d2067680bb48b6f68c89176",
+      "labels": [
+        "Eel",
+        "Lobster"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "cac86be178a47f0ebe593cb1b12c86c10b978626dbdaea4d5407e8b9132289e4",
+      "labels": [
+        "Puffers",
+        "Sharks"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "cc1ac21a49f9e9c2b717485546e76c8e9c59556392863993393a1f233efcf3cb",
+      "labels": [
+        "Dolphin",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "dc528f9802509c26af6b53d77d1f63f0c03bfa3ce54a1a12e29761483ea508fe",
+      "labels": [
+        "Dolphin",
+        "Whale"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "dc5d4583e683e35e60a99d3b07534007773bfc901dc5c451217f832f9575ee5e",
+      "labels": [
+        "Shrimp",
+        "Squid"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "eb99b23f6a49e56b869155bd9bb7b4abf90627b52b0fea6d3b78e43be2b27469",
+      "labels": [
+        "Eel",
+        "Sea Rays"
+      ],
+      "count": 2
+    },
+    {
+      "sha256": "f6de7fa75f529f1e121487b2357bcef59ae2975e0c4bb0ce359d3ce68c2eb53f",
+      "labels": [
+        "Dolphin",
+        "Whale"
+      ],
+      "count": 2
+    }
+  ],
+  "duplicate_copies_removed": 30
+}

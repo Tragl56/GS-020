@@ -1,66 +1,79 @@
-# Blue Horizon
+# Blue Horizon: classificação de animais marinhos
 
-Experimento de visão computacional desenvolvido em equipe para explorar a classificação de imagens de animais marinhos com redes neurais convolucionais (CNNs), Python e TensorFlow/Keras. A proposta original era investigar a classificação de espécies por risco de extinção.
+Experimento de visão computacional desenvolvido em equipe com Python e TensorFlow/Keras. A versão atual classifica imagens nas **categorias fornecidas pelo dataset**. Ela não identifica o estado de conservação de um animal: os rótulos de ameaça não estão disponíveis na base usada.
 
-> **Estado do projeto: experimento exploratório, ainda sem resultado validado.** A execução registrada no notebook apresenta problemas nos rótulos e na separação dos dados. As métricas abaixo servem para diagnosticar o experimento e não comprovam capacidade de identificar espécies ameaçadas. O modelo não deve ser usado para decisões de conservação.
+## O experimento
 
-## O que há no repositório
+- Dados: [Sea Animals Image Dataset — Kaggle](https://www.kaggle.com/datasets/vencerlanz09/sea-animals-image-dataste), organizado em pastas de categorias. Confira a licença e as condições de uso no Kaggle.
+- Auditoria: validação de arquivos com Pillow; SHA-256 para remover cópias exatas e excluir imagens com rótulos conflitantes. A auditoria não identifica imagens quase iguais.
+- Divisão: estratificada por categoria, com 70% para treino, 15% para validação e 15% para teste; semente `42`. As imagens idênticas são tratadas antes da divisão.
+- Modelo: MobileNetV2 com pesos ImageNet, camadas de extração congeladas e uma camada de saída *softmax* treinada para as categorias disponíveis. As imagens são redimensionadas para 96 × 96 e recebem o pré-processamento da MobileNetV2.
+- Seleção: *early stopping* pela perda de validação, com restauração dos melhores pesos. O conjunto de teste é usado somente após o treinamento e seleção pela validação.
 
-- [`Projeto.ipynb`](Projeto.ipynb): download e carregamento de imagens, definição e treinamento da CNN, função de predição e código para gráficos de perda e acurácia.
-- Dados de origem: [Sea Animals Image Dataset, de vencerlanz09, no Kaggle](https://www.kaggle.com/datasets/vencerlanz09/sea-animals-image-dataste). Verifique no Kaggle as condições de uso da base.
-- Ferramentas usadas no notebook: Python, TensorFlow/Keras, NumPy, Matplotlib e Kaggle CLI.
+## Resultados
 
-## Abordagem implementada
+Execução local em CPU, com TensorFlow 2.22.0, semente 42 e até 15 épocas. Após remover 30 cópias duplicadas e 42 grupos com rótulos conflitantes (87 arquivos), restaram **13.594 imagens únicas** em 23 categorias. A divisão foi de 9.515 imagens para treino, 2.039 para validação e 2.040 para teste. Nenhuma imagem com hash idêntico aparece em mais de um conjunto.
 
-1. O notebook baixa e extrai o dataset do Kaggle.
-2. Os geradores redimensionam as imagens para **150 × 150 pixels**, aplicam reescala de pixels por `1/255` e usam lotes de 20 imagens.
-3. A CNN tem três camadas convolucionais (32, 64 e 128 filtros), cada uma seguida de pooling, uma camada densa de 512 neurônios e uma saída sigmoide.
-4. A configuração usa otimizador Adam, perda `binary_crossentropy`, métrica de acurácia e treinamento configurado para cinco épocas.
+| Métrica no teste independente | Resultado |
+|---|---:|
+| Acurácia | 71,91% |
+| Acurácia balanceada | 69,02% |
+| F1 macro | 68,72% |
 
-A implementação atual **não aplica aumento de dados, early stopping nem checkpoints**, apesar de o README anterior mencioná-los. A função de predição usa limiar 0,5, mas seus rótulos textuais de extinção não têm um mapeamento demonstrado para as classes da base.
+O treinamento parou após seis épocas e restaurou os pesos da época 3, que teve a menor perda de validação. O F1 variou entre as categorias: por exemplo, 92,31% em `Turtle_Tortoise` (286 imagens de teste) e 52,55% em `Fish` (74 imagens de teste). O [relatório completo](results/run-2026-12-18/classification_report.json), a [matriz de confusão](results/run-2026-12-18/confusion_matrix.csv) (linhas: classe real; colunas: classe predita; ordem em `classes.json`), o [manifesto de divisão](results/run-2026-12-18/split_manifest.csv), a auditoria e os pesos da cabeça treinada estão disponíveis em [results/run-2026-12-18](results/run-2026-12-18/).
 
-## Métricas registradas no notebook
+Essas métricas são de uma divisão por imagem e não asseguram generalização para outro conjunto, ambiente ou fonte. Fotografias visualmente semelhantes, versões editadas ou registros do mesmo animal podem aparecer em conjuntos diferentes; duplicatas por SHA-256 não detectam esses casos. Algumas classes representam grupos amplos ou sobrepostos, e é possível que imagens da base tenham aparecido no pré-treinamento ImageNet. As pontuações não foram calibradas.
 
-Os valores a seguir foram transcritos das saídas já armazenadas na célula de treinamento. **Não representam uma avaliação independente nem um modelo confiável:**
+## Reproduzir
 
-| Época | Acurácia de treino | Acurácia informada como validação | Perda de treino | Perda informada como validação |
-|---|---:|---:|---:|---:|
-| 1 | 3,01% | 3,50% | -2.809.639.936 | -21.680.320.512 |
-| 2 | 3,10% | 3,80% | -552.766.865.408 | -2.144.953.958.400 |
-| 3 | 3,40% | 4,40% | -10.634.758.455.296 | -25.999.739.715.584 |
-| 4 | 3,60% | 3,50% | -70.431.943.950.336 | -131.905.525.645.312 |
-| 5 | 3,45% | 2,20% | -286.557.265.199.104 | -494.735.470.886.912 |
+Requisitos: Python 3.12, acesso à internet para baixar pesos ImageNet e dados, e memória e tempo de processamento suficientes. Os dados não estão incluídos no repositório.
 
-### Por que esses números não validam o modelo
+1. Baixe e descompacte a base do Kaggle. Não inclua credenciais `kaggle.json` no repositório. Use o diretório que contém diretamente uma pasta por categoria:
 
-- **Não há separação independente:** os dois geradores apontam para `/content/dataset`, sem `validation_split` ou diretórios distintos. A chamada rotulada como validação, portanto, não comprova generalização.
-- **Os rótulos precisam ser verificados:** `flow_from_directory(..., class_mode='binary')` usa índices das pastas, enquanto a saída sigmoide e a perda binária exigem rótulos 0 e 1. A execução registrou perdas negativas de grande magnitude — incompatíveis com uma entropia cruzada binária válida com rótulos binários. Uma possível causa é o uso de mais de duas pastas de classes; é necessário inspecionar `class_indices` e os rótulos reais para confirmá-la.
-- **Classe de animal não é estado de conservação:** o repositório não documenta uma fonte de rótulos de risco nem uma associação verificada entre espécies e categorias de conservação. Identificar uma espécie por imagem não determina, por si só, seu status de ameaça.
-- **Sem avaliação final reproduzível:** não há matriz de confusão, métricas por classe, conjunto de teste independente ou pesos treinados versionados. As saídas de criação dos geradores não estão salvas, então a quantidade de imagens e a distribuição das classes não podem ser confirmadas pelo notebook disponível.
+   ```text
+   sea-animals-data/
+   ├── Clams/
+   ├── Corals/
+   └── ...
+   ```
 
-## Como examinar o experimento
+2. No diretório do projeto, crie um ambiente virtual e instale as dependências:
 
-O notebook foi escrito para um ambiente do tipo Google Colab, com comandos de shell e caminhos `/content`. Para reproduzir o fluxo existente:
+   ```bash
+   python -m venv .venv
+   # Linux/macOS: source .venv/bin/activate
+   # Windows PowerShell: .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
 
-1. Abra [`Projeto.ipynb`](Projeto.ipynb) no Google Colab ou em um ambiente Jupyter compatível e instale as dependências indicadas na primeira célula.
-2. Configure a autenticação do Kaggle conforme as instruções oficiais da plataforma. **Não coloque `kaggle.json` nem credenciais no repositório.** O notebook procura esse arquivo no diretório de trabalho.
-3. Execute a célula de download, verifique o conteúdo extraído e ajuste os caminhos locais antes de criar os geradores. O notebook usa `/content/dataset` para ambos.
-4. Antes de treinar, inspecione as pastas, `train_generator.class_indices`, `train_generator.samples` e as classes reais. Corrija a tarefa e a divisão dos dados conforme abaixo.
+3. Treine e avalie. Ajuste os caminhos para sua instalação:
 
-O notebook existente contém apenas uma execução histórica salva; não foi retreinado para produzir as métricas acima. A função de predição depende do arquivo `/content/marine_life_model.h5` gerado por uma execução local e de um caminho de imagem que deve ser substituído.
+   ```bash
+   python train.py --data /caminho/sea-animals-data --output outputs/run --epochs 15 --batch-size 32
+   ```
 
-## Próximos passos para uma avaliação válida
+4. Para classificar uma imagem com os pesos gerados:
 
-- Definir a tarefa e os rótulos: para classificação de espécies, usar saída e função de perda adequadas ao número de espécies; para estado de ameaça, obter rótulos de conservação verificáveis e documentar sua origem e data.
-- Dividir os dados em conjuntos independentes de treino, validação e teste, evitando imagens duplicadas ou relacionadas entre conjuntos; documentar quantidade de imagens, classes e distribuição.
-- Comparar com uma linha de base e relatar precisão, recall, F1 e matriz de confusão por classe, além de acurácia, perdas e incertezas quando apropriado.
-- Registrar versões de dependências, semente aleatória, configuração de treinamento, resultados e instruções reproduzíveis; incluir exemplos e limitações do uso pretendido.
-- Testar aumento de dados e early stopping apenas depois de corrigir os rótulos e a divisão dos dados, documentando os efeitos observados.
+   ```bash
+   python predict.py /caminho/imagem.jpg --artifacts results/run-2026-12-18
+   ```
+
+O comando de predição usa a cabeça treinada, as classes registradas e os pesos públicos ImageNet da MobileNetV2. As porcentagens são saídas do modelo, sem garantia de calibração; não determinam risco de extinção.
+
+## Arquivos e saídas
+
+- [`train.py`](train.py): auditoria, separação, extração de características, treinamento e avaliação.
+- [`predict.py`](predict.py): exemplo de inferência com a cabeça salva e as classes registradas.
+- [`Projeto.ipynb`](Projeto.ipynb): interface para executar o novo pipeline em ambiente Jupyter/Colab.
+- [`test_data.py`](test_data.py): testes de separação, duplicatas e rótulos conflitantes; execute `python -m unittest -v test_data`.
+- [`archive/Projeto-original.ipynb`](archive/Projeto-original.ipynb): experimento anterior preservado para consulta histórica. Seus resultados não são válidos como avaliação independente.
+- [`results/run-2026-12-18/`](results/run-2026-12-18/): resultados registrados e cabeça treinada para o experimento documentado.
+- `outputs/run/`: artefatos locais, incluindo a cabeça treinada, classes, histórico, auditoria, manifesto de divisão, métricas, relatório por classe e matriz de confusão. A pasta é ignorada pelo Git para evitar versionar dados ou arquivos gerados acidentalmente.
+
+## Limitações e próximos passos
+
+Revisar rótulos e imagens, investigar quase duplicatas e separar por fonte, local ou indivíduo quando houver metadados; avaliar em um conjunto externo independente e analisar confusões por categoria; comparar uma linha de base e estudar calibração. Uma tarefa de conservação exigiria rótulos de ameaça confiáveis, documentados e atualizados, além de validação apropriada — eles não foram inferidos neste projeto.
 
 ## Equipe
 
-- Enrico do Nascimento Ferreira Galdino
-- Eduardo Ferreira Silva de Jesus
-- Leonardo Matheus Mariano Guedes da Silva
-- Luiz Felipe dos Santos Tragl
-- Pedro Henrique Chersoni Lins
+Enrico do Nascimento Ferreira Galdino · Eduardo Ferreira Silva de Jesus · Leonardo Matheus Mariano Guedes da Silva · Luiz Felipe dos Santos Tragl · Pedro Henrique Chersoni Lins
