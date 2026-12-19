@@ -1,0 +1,22 @@
+{
+  "method": "64-bit dHash, cross-split Hamming distance <= 3; candidates require visual review",
+  "images_checked": 13594,
+  "candidate_pairs": 38,
+  "pairs_by_split": {
+    "train vs validation": 18,
+    "test vs train": 16,
+    "test vs validation": 4
+  },
+  "pairs_by_distance": {
+    "0": 19,
+    "1": 4,
+    "2": 3,
+    "3": 12
+  },
+  "different_label_pairs": 21,
+  "unique_images_in_candidates_by_split": {
+    "test": 19,
+    "train": 33,
+    "validation": 18
+  }
+}

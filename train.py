@@ -80,11 +80,18 @@ def main():
     parser.add_argument('--output', type=Path, default=Path('outputs/run'))
     parser.add_argument('--epochs', type=int, default=20)
     parser.add_argument('--batch-size', type=int, default=32)
+    parser.add_argument('--group-near', action='store_true', help='Group similar images and exclude conflicting labels before splitting')
     args = parser.parse_args()
     tf.keras.utils.set_random_seed(SEED)
     args.output.mkdir(parents=True, exist_ok=True)
     root = args.data.resolve()
     rows, classes, audit = inventory(root)
+    if args.group_near:
+        from group_images import group_images, save_groups
+        rows, memberships, links, summary = group_images(root, rows)
+        save_groups(args.output, memberships, links, summary)
+        print('Near-duplicate grouping:', json.dumps(summary), flush=True)
+        classes = sorted({r['label'] for r in rows})
     parts = split_rows(rows)
     class_id = {name: i for i, name in enumerate(classes)}
     print('Dataset:', len(rows), 'unique images,', len(classes), 'classes; audit:',

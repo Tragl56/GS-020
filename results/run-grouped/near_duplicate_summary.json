@@ -1,0 +1,13 @@
+{
+  "method": "dHash Hamming <= 3 and 64x64 RGB mean absolute difference <= 20/255; transitive components",
+  "input_images": 13594,
+  "dhash_candidate_pairs": 86,
+  "accepted_links": 57,
+  "total_groups": 13538,
+  "selected_images": 13514,
+  "same_label_copies_removed": 32,
+  "multi_image_groups": 55,
+  "images_in_multi_image_groups": 111,
+  "conflicting_groups_excluded": 24,
+  "conflicting_images_excluded": 48
+}
